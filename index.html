@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hill Country Feed Redesign</title>
+<meta name="claude:search" content="A redesigned homepage for a family-owned feed and farm supply store in Leander, Texas. Visitors see what the store carries for horses, cattle, hay, show animals, deer, chickens, garden and pets, check if it's open, read its story, and find hours, delivery and contact details. It opens on a photo of the storefront that zooms as you scroll, uses the store's own photos throughout, slab lettering, a pinned photo section and a delivery truck that drives across as you scroll.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a proud small-town store talking like the person behind the counter
+   IDEA the painted sign and feed-sack lettering of a Hill Country feed barn; the page moves like driving up 183 at dawn
+   PICTURE the real storefront with its checkered sign and flag, slow zoom on scroll; the store's own photos in every frame
+   COLOUR live-oak green bands, maroon from the store's badge, hay gold accent, limestone white
+   TYPE Zilla Slab 700 + Public Sans
+   LAYOUT laptop: full-screen scene with the headline low-left; pinned "what we carry" section; phone: stacked, motion reduced */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#1c211d,#eef0ea);--mute:light-dark(#545b55,#b4bbb2);
+--oak:#1f3d2c;--barn:light-dark(#8a2433,#d0566a);--hay:#e6b43c;
+--stone:light-dark(#f3f1ea,#18221b);--line:light-dark(#dcd9cf,#2e3a31);
+--sky1:light-dark(#8fbde0,#121e30);--sky2:light-dark(#f4e6c4,#3a3346);
+--h1:light-dark(#9fb27a,#34492c);--h2:light-dark(#7d9a58,#2a3f24);--h3:light-dark(#587f40,#1f331b);--h4:light-dark(#3e6230,#16261a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;font-weight:700;line-height:1.05;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,52px)}h3{font-size:24px}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:6px;text-decoration:none;border:2px solid transparent;cursor:pointer;font:700 16px "Public Sans",sans-serif;white-space:nowrap;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--hay);outline-offset:3px}
+.b-hay{background:var(--hay);color:#1c211d}.b-red{background:var(--barn);color:#fff}.b-line{border-color:currentColor;color:inherit}
+header{position:fixed;inset:0 0 auto;z-index:30;color:#fff;transition:background .3s}
+header.solid{background:var(--oak)}
+.nav{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);max-width:1340px;margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo b{font:700 20px/1 "Zilla Slab",serif}.logo small{display:block;font-size:13px;opacity:.85}
+.links{display:flex;gap:2px;margin-left:auto}
+.links a{padding:10px 12px;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px}
+.links a:hover{background:#ffffff1f}
+.menu{display:none;margin-left:auto;background:#0004;border:2px solid #fff8;color:#fff;border-radius:6px;min-height:44px;padding:0 14px;font:600 15px "Public Sans",sans-serif}
+.hero{position:relative;height:min(100svh,940px);min-height:600px;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2));color:#fff}
+.layer{position:absolute;inset:0;will-change:transform}
+.layer svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.hphoto{position:absolute;inset:0;background-size:cover;background-position:78% 30%;transform:scale(calc(1 + var(--p,0)*.15))}
+.shade{position:absolute;inset:0;background:linear-gradient(#0b1a1099,transparent 22%),linear-gradient(90deg,#0b1a10e6 0%,#0b1a10a6 38%,#0b1a1020 64%,transparent 80%),linear-gradient(transparent 55%,#0b1a10b3)}
+.htext{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(36px,7vh,80px);max-width:760px;opacity:calc(1 - var(--p,0)*1.6);transform:translateY(calc(var(--p,0)*-60px))}
+.hero h1{font-size:clamp(46px,7.4vw,96px);text-shadow:0 2px 24px #0b1a1066}
+.hero p{font-size:clamp(18px,1.6vw,21px);margin:18px 0 26px;max-width:32em;text-shadow:0 1px 12px #0b1a1099}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.cue{position:absolute;right:max(5vw,16px);bottom:36px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;opacity:calc(1 - var(--p,0)*3)}
+.cue i{width:2px;height:40px;background:#fff;animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.strip{background:var(--oak);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cell{padding:20px max(2vw,16px);border-left:1px solid #ffffff22}.cell:first-child{border-left:0}
+.cell small{display:block;font-size:14px;color:#c9dccd;font-weight:600}
+.cell b{font-size:17px}.cell a{text-decoration:none}.cell a:hover{text-decoration:underline}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#9aa39c;margin-right:8px}.dot.on{background:#6fd08c;box-shadow:0 0 0 4px #6fd08c33}
+.say{max-width:1100px;margin-inline:auto}
+.say p{font:700 clamp(30px,4.4vw,58px)/1.12 "Zilla Slab",serif;letter-spacing:-.015em}
+.say span{opacity:.16;transition:opacity .25s}
+.say span.on{opacity:1}
+.say small{display:block;margin-top:24px;color:var(--mute);font-size:17px}
+.carry{background:var(--stone)}
+.carry .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.stage{position:sticky;top:96px;height:min(72vh,640px);border-radius:14px;overflow:hidden;background:var(--oak)}
+.frame{position:absolute;inset:0;opacity:0;transition:opacity .6s,transform 1.2s;transform:scale(1.06)}
+.frame.on{opacity:1;transform:scale(1)}
+.frame img{width:100%;height:100%;object-fit:cover}
+.art{position:absolute;inset:0;display:grid;place-items:center}
+.art svg{width:50%;height:50%}
+.tag{position:absolute;left:16px;bottom:16px;background:#0b1a10cc;color:#fff;border-radius:6px;padding:8px 12px;font-weight:700;font-size:15px}
+.step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding-block:24px;opacity:.35;transition:opacity .4s}
+.step.on{opacity:1}
+.step p{margin-top:14px;font-size:18px;max-width:30em}
+.step .br{font-size:15px;color:var(--mute)}
+.step .br b{color:var(--barn)}
+.mimg{display:none}
+.marq{background:var(--bg);padding-block:clamp(48px,6vw,80px);overflow:hidden}
+.marq h2{padding-inline:max(5vw,16px);max-width:1240px;margin:0 auto 28px}
+.row{display:flex;gap:14px;width:max-content;animation:slide 60s linear infinite}
+.row.rev{animation-direction:reverse;margin-top:14px}
+.marq:hover .row{animation-play-state:paused}
+.row span{font:700 clamp(22px,2.4vw,30px)/1 "Zilla Slab",serif;padding:16px 26px;border:1.5px solid var(--line);border-radius:999px;white-space:nowrap}
+.row span:nth-child(3n){background:var(--oak);color:#fff;border-color:var(--oak)}
+@keyframes slide{to{transform:translateX(calc(-50% - 7px))}}
+.marq .more{padding-inline:max(5vw,16px);max-width:1240px;margin:28px auto 0;color:var(--mute)}
+.deliv{background:var(--barn);color:#fff;overflow:hidden;padding-bottom:0}
+.deliv .in2{max-width:640px}
+.deliv p{font-size:19px;margin:16px 0 24px;color:#ffe8e0}
+.road{position:relative;height:150px;margin-top:30px}
+.road::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:4px;background:repeating-linear-gradient(90deg,#ffffff88 0 40px,transparent 40px 80px)}
+.truck{position:absolute;bottom:26px;left:0;width:260px;transform:translateX(var(--tx,0px))}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.story p{margin-top:16px;max-width:34em}
+.pic{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--oak)}
+.pic img{width:100%;height:120%;object-fit:cover;transform:translateY(var(--py,0px))}
+.since{position:absolute;right:16px;top:16px;background:var(--hay);color:#1c211d;border-radius:50%;width:110px;height:110px;display:grid;place-items:center;text-align:center;font:700 15px/1.1 "Zilla Slab",serif;transform:rotate(-8deg);z-index:2}
+.since b{display:block;font-size:30px}
+.line{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px;border-left:3px solid var(--hay)}
+.line li{padding-left:18px}.line b{font-family:"Zilla Slab",serif;font-size:20px;display:block}
+.line span{color:var(--mute)}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gal figure{flex:0 0 min(78vw,420px);margin:0;scroll-snap-align:start;border-radius:10px;overflow:hidden;aspect-ratio:4/3}
+.gal figure{position:relative}.gal img{width:100%;height:100%;object-fit:cover}.gal figcaption{position:absolute;left:12px;bottom:12px;background:#0b1a10cc;color:#fff;border-radius:6px;padding:6px 10px;font-weight:600;font-size:14px}
+.galnav{display:flex;gap:10px;margin-top:14px}.galnav button{min-height:44px;min-width:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 18px sans-serif;cursor:pointer}
+.snap{position:absolute;left:-14px;bottom:-18px;width:150px;background:#fff;padding:8px 8px 26px;box-shadow:0 6px 18px #0003;transform:rotate(-5deg);z-index:2;color:#1c211d;font:600 13px/1.2 'Public Sans',sans-serif;text-align:center}.snap img{width:100%;height:auto;margin-bottom:6px}
+.visit{background:var(--stone)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px)}
+table{border-collapse:collapse;width:100%;margin-top:18px}
+td{padding:12px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.today td{font-weight:700;color:var(--barn)}
+.addr{margin-top:22px}.addr .btns{margin-top:14px}
+.b-out{border-color:var(--ink);color:var(--ink)}
+form{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,30px);display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,textarea,select{font:16px "Public Sans",sans-serif;padding:11px 12px;border:1px solid light-dark(#b9b6ab,#46524a);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.note{font-size:14px;color:var(--mute)}
+.sent{background:var(--oak);color:#fff;border-radius:8px;padding:14px 16px;font-weight:600}
+footer{background:var(--oak);color:#e3ece4}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+footer h3{font-size:19px;margin-bottom:10px;color:#fff}
+footer p,footer a{font-size:15px}
+.fine{border-top:1px solid #ffffff22;margin-top:32px;padding-top:18px;font-size:14px;color:#b9cbbd}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.row{animation:none;flex-wrap:wrap;width:auto;padding-inline:16px}.row.rev{display:none}.cue i{animation:none}.layer,.htext,.hphoto,.truck,.pic img{transform:none!important}}
+@media(max-width:980px){.links a{padding:10px 8px;font-size:14px}}
+@media(max-width:860px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.cell:nth-child(3){border-left:0}.cell:nth-child(n+3){border-top:1px solid #ffffff22}
+.carry .wrap{grid-template-columns:minmax(0,1fr)}.stage{display:none}.step{min-height:0;opacity:1;padding-block:20px;border-top:1px solid var(--line)}.mimg{display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:var(--oak);margin-bottom:16px;position:relative}.mimg img{width:100%;height:100%;object-fit:cover}
+.story .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.menu{display:inline-flex;align-items:center}.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--oak);flex-direction:column;padding:8px 16px 16px}.links.show{display:flex}.links a{font-size:16px;padding:12px 8px}header{background:var(--oak)}}
+@media(max-width:600px){.shade{background:linear-gradient(#0b1a1066,transparent 20%,transparent 30%,#0b1a10e6 62%)}.snap{left:8px;width:120px}.strip .wrap,.two,footer .wrap{grid-template-columns:minmax(0,1fr)}.cell{border-left:0!important;border-top:1px solid #ffffff22}.cell:first-child{border-top:0}.cue{display:none}.truck{width:180px}.pic{aspect-ratio:1}}
+</style>
+</head>
+<body>
+<header id="hdr">
+ <nav class="nav" aria-label="Main">
+  <a class="logo" href="#top"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 18 20 5l16 13v18H4z" fill="#a3301f"/><path d="M4 18 20 5l16 13" fill="none" stroke="#e6b43c" stroke-width="3"/><path d="M14 36V24h12v12" fill="#1f3d2c"/><path d="M14 24l12 12M26 24 14 36" stroke="#e6b43c" stroke-width="2"/></svg><span><b>Hill Country Feed &amp; Supply</b><small>Leander, Texas</small></span></a>
+  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  <div class="links" id="navLinks"><a href="#carry">What we carry</a><a href="#brands">Brands</a><a href="#delivery">Delivery</a><a href="#story">Our story</a><a href="#visit">Visit</a></div>
+ </nav>
+</header>
+
+<main id="top">
+<section class="hero" id="hero" aria-label="Welcome">
+ <div class="layer" data-s="0.08"><svg viewBox="0 0 1400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="1050" cy="330" r="90" fill="#fff3cf" opacity=".9"/><path d="M0 520C200 470 360 500 540 470S880 430 1060 460 1300 430 1400 450V800H0z" fill="var(--h1)"/></svg></div>
+ <div class="layer" data-s="0.18"><svg viewBox="0 0 1400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 580C220 540 420 570 640 545S1040 510 1400 530V800H0z" fill="var(--h2)"/><g id="cedars"></g></svg></div>
+ <div class="layer" data-s="0.3"><svg viewBox="0 0 1400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M0 640C260 610 520 630 760 615S1160 590 1400 610V800H0z" fill="var(--h3)"/>
+  <g transform="translate(840 455)"><path d="M-10 175h360v14H-10z" fill="#000" opacity=".15"/><path d="M0 70 85 0h170l85 70v105H0z" fill="#a3301f"/><path d="M255 0l85 70v105h-40V80z" fill="#000" opacity=".18"/><path d="M0 70 85 0h170l85 70" fill="none" stroke="#f3efe6" stroke-width="8" stroke-linejoin="round"/><rect x="40" y="26" width="260" height="40" rx="3" fill="#f3efe6"/><text x="170" y="53" text-anchor="middle" font-family="Zilla Slab,Georgia,serif" font-weight="700" font-size="21" fill="#1f3d2c">HILL COUNTRY FEED</text><rect x="125" y="95" width="90" height="80" fill="#5b1a10"/><path d="M125 95h90v80h-90zM125 95l90 80M215 95l-90 80" fill="none" stroke="#f3efe6" stroke-width="5"/></g>
+ </svg></div>
+ <div class="layer" data-s="0.5"><svg viewBox="0 0 1400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M0 700C300 670 600 690 900 675S1250 660 1400 668V800H0z" fill="var(--h4)"/>
+  <g transform="translate(1260 650)"><path d="M-8 66c4-40 0-80-20-120l18-4c14 30 20 60 22 90 6-40 30-70 60-90l12 10c-30 24-48 60-54 114z" fill="#3e2e20"/><g fill="#24472a"><ellipse cx="-60" cy="-80" rx="110" ry="58"/><ellipse cx="70" cy="-110" rx="120" ry="66"/><ellipse cx="-130" cy="-40" rx="70" ry="38"/></g><g fill="#33613a"><ellipse cx="-40" cy="-104" rx="80" ry="36"/><ellipse cx="80" cy="-138" rx="84" ry="38"/></g></g>
+  <g id="bales"></g>
+ </svg></div>
+ <div class="hphoto" id="hphoto" hidden></div>
+ <div class="shade"></div>
+ <div class="htext">
+  <h1>Leander's feed store since 1978.</h1>
+  <p>Feed, hay and farm supplies, and somebody at the counter who knows what your animals need. Order online and pick it up, or we'll bring it out to you.</p>
+  <div class="btns"><a class="btn b-hay" href="https://www.hillcountryfeedandsupply.com/products">Order for pickup</a><a class="btn b-line" href="tel:5122591658">Call (512) 259-1658</a></div>
+ </div>
+ <div class="cue" aria-hidden="true"><i></i>Scroll</div>
+</section>
+
+<section class="strip" aria-label="Store at a glance">
+ <div class="wrap">
+  <div class="cell"><small>Right now</small><b><span class="dot" id="dot"></span><span id="openTxt">Open 7 days</span></b></div>
+  <div class="cell"><small>Find us</small><b><a href="https://www.google.com/maps/dir/?api=1&amp;destination=909+S+Hwy+183+Leander+TX+78641">909 S Hwy 183, Leander</a></b></div>
+  <div class="cell"><small>Call the counter</small><b><a href="tel:5122591658">(512) 259-1658</a></b></div>
+  <div class="cell"><small>Delivery</small><b><a href="#delivery">Feed, hay &amp; supplies</a></b></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="say" id="say">
+  <p>We're not a big box store. Tell us what you're feeding and how many head, and we'll help you sort out the rest. If we don't have it, we'll order it.</p>
+  <small>Family owned, on Highway 183 since 1978.</small>
+ </div>
+</section>
+
+<section class="band carry" id="carry">
+ <div class="wrap">
+  <div><div class="stage" id="stage" aria-hidden="true"></div></div>
+  <div>
+   <h2 class="rv">What we carry</h2>
+   <div id="steps"></div>
+  </div>
+ </div>
+</section>
+
+<section class="marq" id="brands" aria-label="Brands we carry">
+ <h2 class="rv">Brands on our shelves</h2>
+ <div class="row" id="r1"></div>
+ <div class="row rev" id="r2"></div>
+ <p class="more rv">37 brands and counting. Looking for one that isn't here? Ask us about a special order.</p>
+</section>
+
+<section class="band deliv" id="delivery">
+ <div class="wrap"><div class="in2">
+  <h2 class="rv">No truck? No problem.</h2>
+  <p class="rv">We deliver feed, hay and farm supplies around Leander and out into the Hill Country. Call the store and we'll work out the price and a day that suits you.</p>
+  <div class="btns rv"><a class="btn b-hay" href="tel:5122591658">Call about delivery</a><a class="btn b-line" href="https://www.hillcountryfeedandsupply.com/products">Or order for pickup</a></div>
+ </div></div>
+ <div class="road" id="road">
+  <svg class="truck" id="truck" viewBox="0 -14 260 124" aria-hidden="true"><rect x="0" y="30" width="160" height="50" rx="4" fill="#f3efe6"/><g fill="#e6b43c"><rect x="8" y="8" width="44" height="24" rx="3"/><rect x="56" y="8" width="44" height="24" rx="3"/><rect x="104" y="8" width="44" height="24" rx="3"/><rect x="30" y="-12" width="44" height="22" rx="3"/><rect x="80" y="-12" width="44" height="22" rx="3"/></g><path d="M160 30h52l30 26v24H160z" fill="#1f3d2c"/><path d="M172 38h36l20 18h-56z" fill="#9fc6e4"/><rect x="236" y="62" width="10" height="8" fill="#e6b43c"/><circle cx="44" cy="84" r="18" fill="#1c211d"/><circle cx="44" cy="84" r="7" fill="#9aa39c"/><circle cx="210" cy="84" r="18" fill="#1c211d"/><circle cx="210" cy="84" r="7" fill="#9aa39c"/></svg>
+ </div>
+</section>
+
+<section class="band story" id="story">
+ <div class="wrap">
+  <div style="position:relative"><div class="pic rv" id="storyPic"><div class="since"><span><b>1978</b>on 183</span></div></div><div class="snap"><img src="img/story-2017.jpg" alt="Store snapshot from 2017 in front of the old sign">2017, the old sign</div></div>
+  <div>
+   <h2 class="rv">An old-time feed store in a town that keeps growing</h2>
+   <p class="rv">We've been on Highway 183 since 1978, mostly serving farmers, ranchers and folks with animals to look after. Over the years the store has had a few owners: a high school ag teacher, a cattle rancher, and an ag businessman and his family. Each of them kept it a real feed store.</p>
+   <p class="rv">Leander looks a lot different than it did back then, and we've changed with it. You can order online now, and we deliver. What hasn't changed is the counter. You'll still get a straight answer from someone who knows livestock.</p>
+   <ul class="line rv"><li><b>1978</b><span>The doors open on Highway 183.</span></li><li><b>Over the years</b><span>An ag teacher, a rancher and an ag family keep it going.</span></li><li><b>Today</b><span>Online ordering, in-store pickup and delivery.</span></li></ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="galSec" hidden>
+ <div class="wrap"><h2 class="rv" style="margin-bottom:24px">Around the store</h2><div class="gal" id="gal" tabindex="0" aria-label="Store photos"></div><div class="galnav"><button type="button" id="gPrev" aria-label="Previous photo">‹</button><button type="button" id="gNext" aria-label="Next photo">›</button></div></div>
+</section>
+
+<section class="band visit" id="visit">
+ <div class="wrap">
+  <div>
+   <h2 class="rv">Come on by</h2>
+   <table aria-label="Store hours"><tbody id="hours"></tbody></table>
+   <div class="addr"><b>909 S Hwy 183, Leander, TX 78641</b><br><a href="tel:5122591658">(512) 259-1658</a> · <a href="mailto:hillcountryfeed909@gmail.com">hillcountryfeed909@gmail.com</a>
+    <div class="btns"><a class="btn b-red" href="https://www.google.com/maps/dir/?api=1&amp;destination=909+S+Hwy+183+Leander+TX+78641">Get directions</a><a class="btn b-out" href="https://www.facebook.com/HillCountryFeed">Facebook</a><a class="btn b-out" href="https://www.instagram.com/hillcountryfeedsupply/">Instagram</a></div>
+   </div>
+  </div>
+  <form id="form" novalidate>
+   <h3>Send us a question</h3>
+   <p class="note">Need a price on delivery, a special order, or advice on show feed? Ask here.</p>
+   <div class="two"><label for="fName">Name<input id="fName" autocomplete="name"></label><label for="fPhone">Phone<input id="fPhone" type="tel" autocomplete="tel"></label></div>
+   <label for="fEmail">Email<input id="fEmail" type="email" autocomplete="email"></label>
+   <label for="fTopic">About<select id="fTopic"><option>General question</option><option>Delivery</option><option>Special order</option><option>Show feed</option></select></label>
+   <label for="fMsg">Message<textarea id="fMsg"></textarea></label>
+   <button class="btn b-red" type="submit">Send</button>
+   <p class="note" id="formNote">Preview only: this form doesn't send yet.</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <div><h3>Hill Country Feed &amp; Supply</h3><p>Family owned and serving Central Texas since 1978.</p></div>
+  <div><h3>Visit</h3><p>909 S Hwy 183<br>Leander, TX 78641</p></div>
+  <div><h3>Hours</h3><p>Mon to Fri 8am to 6pm<br>Sat 9am to 5pm<br>Sun 10am to 3pm</p></div>
+  <div><h3>Contact</h3><p><a href="tel:5122591658">(512) 259-1658</a><br><a href="mailto:hillcountryfeed909@gmail.com" style="overflow-wrap:anywhere">hillcountryfeed909@gmail.com</a><br><a href="https://www.facebook.com/HillCountryFeed">Facebook</a> · <a href="https://www.instagram.com/hillcountryfeedsupply/">Instagram</a></p></div>
+ </div>
+ <div class="wrap fine">© 2026 Hill Country Feed and Supply · Redesign preview, content from the store's current site</div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* photos: file names in img/ once added; empty uses the drawn fallback */
+const PHOTO={hero:'hcfs-11.jpg',horse:'hcfs-16.jpg',cattle:'hcfs-61.jpg',hay:'hcfs-23.jpg',show:'hcfs-12.jpg',deer:'hcfs-62.jpg',poultry:'hcfs-70.jpg',garden:'hcfs-66.jpg',pet:'',story:'hcfs-58.jpg'};
+const GALLERY=[['hcfs-06.jpg','The sign out front'],['hcfs-01.jpg','Round bales'],['hcfs-28.jpg','Purina Equine Senior, stacked high'],['hcfs-72.jpg','Treats for the flock'],['hcfs-64.jpg','Layer feed'],['hcfs-76.jpg','Horseshoes on the shelf'],['hcfs-63.jpg','Scratch grains'],['hcfs-81.jpg','Est. 1978'],['hcfs-86.jpg','Store caps'],['hcfs-83.jpg','The badge, stitched']];
+
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+$('#cedars').innerHTML=Array.from({length:26},(_,i)=>{const x=20+i*54+rnd()*24,y=548+rnd()*26,s=.4+rnd()*.5;return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})"><path d="M0 0c-14 0-22-12-18-26 4-16 12-26 18-36 6 10 14 20 18 36 4 14-4 26-18 26z" fill="var(--h4)"/></g>`}).join('');
+$('#bales').innerHTML=[[180,705],[250,710],[215,662]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="34" fill="#d9a83a"/><circle r="22" fill="none" stroke="#b9862a" stroke-width="3"/><circle r="10" fill="none" stroke="#b9862a" stroke-width="3"/></g>`).join('');
+if(PHOTO.hero){const h=$('#hphoto');h.hidden=false;h.style.backgroundImage=`url("img/${PHOTO.hero}")`;document.querySelectorAll('.layer').forEach(l=>l.remove())}
+
+const mb=$('#menuBtn'),nl=$('#navLinks');
+mb.addEventListener('click',()=>{mb.setAttribute('aria-expanded',nl.classList.toggle('show'))});
+nl.addEventListener('click',e=>{if(e.target.tagName==='A'){nl.classList.remove('show');mb.setAttribute('aria-expanded','false')}});
+
+const ic={
+horse:'<path d="M14 44V28c0-10 8-16 18-16 6-6 14-6 18 0l2 10-6 4-4-4-6 10v12" fill="none" stroke="#e6b43c" stroke-width="3" stroke-linejoin="round"/><path d="M8 50h44" stroke="#e6b43c" stroke-width="3"/>',
+cattle:'<path d="M10 20c4 2 8 2 12 0h20c4 2 8 2 12 0M18 20v16c0 8 6 14 14 14s14-6 14-14V20" fill="none" stroke="#e6b43c" stroke-width="3" stroke-linejoin="round"/>',
+show:'<path d="M32 8l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="none" stroke="#e6b43c" stroke-width="3" stroke-linejoin="round"/>',
+deer:'<path d="M32 56V30M32 30c-8-2-14-10-14-20M18 18l-8-4M32 30c8-2 14-10 14-20M46 18l8-4" fill="none" stroke="#e6b43c" stroke-width="3" stroke-linecap="round"/>',
+poultry:'<path d="M20 50c-8-6-10-20 0-28 6-4 10-12 18-12 6 0 8 6 6 10l8 2-8 4c4 8 2 20-8 24z" fill="none" stroke="#e6b43c" stroke-width="3" stroke-linejoin="round"/>',
+hay:'<rect x="8" y="22" width="48" height="28" rx="4" fill="none" stroke="#e6b43c" stroke-width="3"/>',
+garden:'<path d="M32 56V28M32 36c-10 0-16-8-16-18 10 0 16 8 16 18zM32 30c0-10 6-18 16-18 0 10-6 18-16 18z" fill="none" stroke="#e6b43c" stroke-width="3"/>',
+pet:'<circle cx="18" cy="24" r="5" fill="#e6b43c"/><circle cx="30" cy="16" r="5" fill="#e6b43c"/><circle cx="42" cy="18" r="5" fill="#e6b43c"/><circle cx="50" cy="30" r="5" fill="#e6b43c"/><path d="M22 46c0-10 8-16 14-16s14 8 12 16-20 10-26 0z" fill="#e6b43c"/>'};
+const carry=[
+['horse','Horses',"Feed, forage, cubes, bedding and tack. Tell us your horse's age and workload, and we'll help you match a feed to it.",'Purina, Triple Crown, RF Total Equine, Standlee, Weaver Leather'],
+['cattle','Cattle, goats and sheep','Range cubes, mineral and sweet feed, whether you run a few head or a working ranch.','Purina, Nutrena, Bluebonnet, H&H, Producers Coop'],
+['hay','Hay and bedding','Square bales, round bales, cubes and shavings. We can load it for you, or bring it out to your place.','CubeIt, Standlee, Queen, Klassen'],
+['show','Show season','Show feed and supplies for ag kids and their families, from the first weigh-in to the county show.',"Moorman's Showtex, Show-Rite, Purina Honor Show, Sullivan Supply, Sunglo"],
+['deer','Deer and wildlife','Protein, corn and attractant to get your feeders ready before the season.','Record Rack, Rax+Max'],
+['poultry','Chickens and chicks','Chicks in the spring, plus starter, grower and layer feed, grit, scratch and treats for the flock out back.','Purina, Nutrena, Happy Hen Treats'],
+['garden','Garden','Vegetable and flower seed, fertilizer and lawn care for Hill Country dirt.','Jacoby Feed & Seed, Hi-Yield'],
+['pet','Dogs, cats and small pets','Pet food by the bag, plus hay and pellets for rabbits and the other little guys.','Victor, Diamond, Exclusive Signature, Oxbow']];
+const art=k=>PHOTO[k]?`<img src="img/${esc(PHOTO[k])}" alt="" loading="lazy">`:`<img src="img/hcfs-03.jpg" alt="" loading="lazy" style="filter:brightness(.35)"><div class="art"><svg viewBox="0 0 64 64">${ic[k]}</svg></div>`;
+$('#stage').innerHTML=carry.map((c,i)=>`<div class="frame${i?'':' on'}" data-i="${i}">${art(c[0])}<span class="tag">${c[1]}</span></div>`).join('');
+$('#steps').innerHTML=carry.map((c,i)=>`<div class="step${i?'':' on'}" data-i="${i}"><div class="mimg">${art(c[0])}</div><h3>${c[1]}</h3><p>${c[2]}</p><p class="br"><b>Brands:</b> ${esc(c[3])}</p></div>`).join('');
+const frames=[...document.querySelectorAll('.frame')],steps=[...document.querySelectorAll('.step')];
+const stepObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const i=+e.target.dataset.i;steps.forEach(s=>s.classList.toggle('on',s===e.target));frames.forEach(f=>f.classList.toggle('on',+f.dataset.i===i))}},{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(s=>stepObs.observe(s));
+
+const brands=['Purina','Nutrena','Bluebonnet Feed','MG','Alfa Force','CubeIt Hay','RF Total Equine','Triple Crown','Standlee','Queen Bedding','H&H Feed','E3 Agriculture','Happy Hen','Mazuri','Rax+Max','Record Rack','Klassen Woodco','Sullivan Supply','Weaver Leather','Lindner','Primo Feeds','Purina Honor Show','Sunglo','Jacoby Feed & Seed',"Moorman's Showtex",'Show-Rite','Producers Coop','High Noon','Victor','Valu Pak','Hi-Point','Diamond','Exclusive Signature','Vetericyn','Hi-Yield','Tomcat','Oxbow'];
+const half=Math.ceil(brands.length/2),pill=a=>a.map(b=>`<span>${esc(b)}</span>`).join(''),dup=a=>pill(a)+pill(a).replace(/<span>/g,'<span aria-hidden="true">');
+if(reduce){$('#r1').innerHTML=pill(brands)}else{$('#r1').innerHTML=dup(brands.slice(0,half));$('#r2').innerHTML=dup(brands.slice(half))}
+
+const sp=$('#say p');sp.innerHTML=sp.textContent.split(' ').map(w=>`<span>${esc(w)}</span>`).join(' ');
+const words=[...sp.children];
+
+{const g=$('#gal'),go=d=>g.scrollBy({left:d*g.clientWidth*.8,behavior:'smooth'});$('#gPrev').addEventListener('click',()=>go(-1));$('#gNext').addEventListener('click',()=>go(1));g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)})}
+if(GALLERY.length){$('#galSec').hidden=false;$('#gal').innerHTML=GALLERY.map(([f,c])=>`<figure><img src="img/${esc(f)}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}
+$('#storyPic').insertAdjacentHTML('afterbegin',PHOTO.story?`<img src="img/${esc(PHOTO.story)}" alt="A Hill Country Feed & Supply employee carrying a bag of feed out of the barn">`:`<div class="art"><svg viewBox="0 0 64 64">${ic.cattle}</svg></div>`);
+
+const rvObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}},{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
+
+const hero=$('#hero'),layers=[...document.querySelectorAll('.layer')],hdr=$('#hdr'),say=$('#say'),road=$('#road'),truck=$('#truck'),pic=$('#storyPic');
+let ticking=false;
+const tick=()=>{ticking=false;const vh=innerHeight,y=scrollY;
+ hdr.classList.toggle('solid',y>40);
+ if(reduce){words.forEach(w=>w.classList.add('on'));return}
+ const p=Math.min(1,y/hero.offsetHeight);hero.style.setProperty('--p',p.toFixed(3));
+ layers.forEach(l=>l.style.transform=`translateY(${(Math.min(y,hero.offsetHeight)*+l.dataset.s).toFixed(1)}px)`);
+ const r=say.getBoundingClientRect(),sprog=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));
+ const n=Math.round(sprog*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));
+ const rr=road.getBoundingClientRect(),tp=Math.min(1,Math.max(0,(vh-rr.top)/(vh+rr.height)));
+ truck.style.setProperty('--tx',((road.clientWidth+260)*tp-260).toFixed(0)+'px');
+ const im=pic.querySelector('img');if(im){const pr=pic.getBoundingClientRect(),pp=(pr.top+pr.height/2-vh/2)/vh;im.style.setProperty('--py',(-pp*40-20).toFixed(1)+'px')}
+};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(tick)}},{passive:true});
+addEventListener('resize',tick);tick();
+
+const hrs=[['Sunday',10,15],['Monday',8,18],['Tuesday',8,18],['Wednesday',8,18],['Thursday',8,18],['Friday',8,18],['Saturday',9,17]];
+const fmt=h=>(h%12||12)+(h<12?'am':'pm');
+let now;try{const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'long',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());const g=t=>parts.find(q=>q.type===t).value;now={day:hrs.findIndex(h=>h[0]===g('weekday')),t:(+g('hour')%24)+(+g('minute'))/60}}catch(e){const d=new Date();now={day:d.getDay(),t:d.getHours()+d.getMinutes()/60}}
+$('#hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===now.day?'today':''}"><td>${hrs[i][0]}${i===now.day?' (today)':''}</td><td>${fmt(hrs[i][1])} to ${fmt(hrs[i][2])}</td></tr>`).join('');
+const td=hrs[now.day],open=now.t>=td[1]&&now.t<td[2];
+$('#dot').classList.toggle('on',open);
+if(open)$('#openTxt').textContent=`Open till ${fmt(td[2])} today`;
+else{const n=now.t<td[1]?now.day:(now.day+1)%7;$('#openTxt').textContent=`Closed, opens ${n===now.day?'today':hrs[n][0]} at ${fmt(hrs[n][1])}`}
+
+$('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,need=['fName','fEmail','fMsg'].find(id=>!f.querySelector('#'+id).value.trim());
+ if(need){f.querySelector('#'+need).focus();$('#formNote').textContent='Please add your name, email and a message.';return}
+ const ok=document.createElement('p');ok.className='sent';ok.textContent=`Thanks, ${f.querySelector('#fName').value.trim()}. This is a preview, so nothing was sent.`;f.replaceChildren(ok)});
+}
+</script>
+</body>
+</html>
