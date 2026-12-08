@@ -47,6 +47,7 @@ header.solid{background:var(--oak)}
 .hero{position:relative;height:min(100svh,940px);min-height:600px;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2));color:#fff}
 .layer{position:absolute;inset:0;will-change:transform}
 .layer svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.hphoto video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
 .hphoto{position:absolute;inset:0;background-size:cover;background-position:78% 30%;transform:scale(calc(1 + var(--p,0)*.15))}
 .shade{position:absolute;inset:0;background:linear-gradient(#0b1a1099,transparent 22%),linear-gradient(90deg,#0b1a10e6 0%,#0b1a10a6 38%,#0b1a1020 64%,transparent 80%),linear-gradient(transparent 55%,#0b1a10b3)}
 .htext{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(36px,7vh,80px);max-width:760px;opacity:calc(1 - var(--p,0)*1.6);transform:translateY(calc(var(--p,0)*-60px))}
@@ -164,7 +165,7 @@ footer p,footer a{font-size:15px}
   <g transform="translate(1260 650)"><path d="M-8 66c4-40 0-80-20-120l18-4c14 30 20 60 22 90 6-40 30-70 60-90l12 10c-30 24-48 60-54 114z" fill="#3e2e20"/><g fill="#24472a"><ellipse cx="-60" cy="-80" rx="110" ry="58"/><ellipse cx="70" cy="-110" rx="120" ry="66"/><ellipse cx="-130" cy="-40" rx="70" ry="38"/></g><g fill="#33613a"><ellipse cx="-40" cy="-104" rx="80" ry="36"/><ellipse cx="80" cy="-138" rx="84" ry="38"/></g></g>
   <g id="bales"></g>
  </svg></div>
- <div class="hphoto" id="hphoto" hidden></div>
+ <div class="hphoto" id="hphoto" hidden><video id="hvid" muted playsinline loop autoplay preload="auto" poster="img/hcfs-11.jpg" aria-hidden="true"><source src="media/hero.mp4" type="video/mp4"></video></div>
  <div class="shade"></div>
  <div class="htext">
   <h1>Leander's feed store since 1978.</h1>
@@ -281,6 +282,7 @@ let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 $('#cedars').innerHTML=Array.from({length:26},(_,i)=>{const x=20+i*54+rnd()*24,y=548+rnd()*26,s=.4+rnd()*.5;return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})"><path d="M0 0c-14 0-22-12-18-26 4-16 12-26 18-36 6 10 14 20 18 36 4 14-4 26-18 26z" fill="var(--h4)"/></g>`}).join('');
 $('#bales').innerHTML=[[180,705],[250,710],[215,662]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="34" fill="#d9a83a"/><circle r="22" fill="none" stroke="#b9862a" stroke-width="3"/><circle r="10" fill="none" stroke="#b9862a" stroke-width="3"/></g>`).join('');
 if(PHOTO.hero){const h=$('#hphoto');h.hidden=false;h.style.backgroundImage=`url("img/${PHOTO.hero}")`;document.querySelectorAll('.layer').forEach(l=>l.remove())}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){const v=$('#hvid');v.removeAttribute('autoplay');v.pause()}
 
 const mb=$('#menuBtn'),nl=$('#navLinks');
 mb.addEventListener('click',()=>{mb.setAttribute('aria-expanded',nl.classList.toggle('show'))});
