@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://d2j6dbq0eux0bg.cloudfront.net; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="assets/compliance.css">
+<script src="assets/compliance.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Shop | Hill Country Feed &amp; Supply</title>
 <meta name="description" content="Shop feed, hay, show supplies, animal health, pet food and more from Hill Country Feed & Supply in Leander, Texas. Order online and pick up in store.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 /* VOICE everyday, a proud small-town store talking like the person behind the counter
    IDEA the painted sign and feed-sack lettering of a Hill Country feed barn; the page moves like driving up 183 at dawn
@@ -187,6 +189,7 @@ footer p,footer a{font-size:15px}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#top">Skip to main content</a>
 <header id="hdr" class="solid">
  <nav class="nav" aria-label="Main">
   <a class="logo" href="index.html"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 18 20 5l16 13v18H4z" fill="#a3301f"/><path d="M4 18 20 5l16 13" fill="none" stroke="#ffffff" stroke-width="3"/><path d="M14 36V24h12v12" fill="#1c2f6b"/><path d="M14 24l12 12M26 24 14 36" stroke="#e6b43c" stroke-width="2"/></svg><span><b>Hill Country Feed &amp; Supply</b><small>Leander, Texas</small></span></a>
@@ -194,7 +197,7 @@ footer p,footer a{font-size:15px}
   <div class="links" id="navLinks"><a href="products.html" aria-current="page">Shop</a><a href="index.html#carry">What we carry</a><a href="index.html#brands">Brands</a><a href="index.html#delivery">Delivery</a><a href="index.html#story">Our story</a><a href="index.html#visit">Visit</a></div>
  </nav>
 </header>
-<main id="top">
+<main id="top" tabindex="-1">
 <section class="shop-hero">
  <div class="wrap">
   <div>
@@ -229,42 +232,10 @@ footer p,footer a{font-size:15px}
   <div><h3>Hours</h3><p>Mon to Fri 8am to 6pm<br>Sat 9am to 5pm<br>Sun 10am to 3pm</p></div>
   <div><h3>Contact</h3><p><a href="tel:5122591658">(512) 259-1658</a><br><a href="mailto:hillcountryfeed909@gmail.com" style="overflow-wrap:anywhere">hillcountryfeed909@gmail.com</a><br><a href="https://www.facebook.com/HillCountryFeed">Facebook</a> · <a href="https://www.instagram.com/hillcountryfeedsupply/">Instagram</a></p></div>
  </div>
- <div class="wrap fine">© 2026 Hill Country Feed and Supply · Redesign preview, content from the store's current site</div>
+ <div class="wrap fine">© 2026 Hill Country Feed and Supply · Redesign preview, content from the store's current site<p class="legal-links"><a href="privacy.html">Privacy policy</a> · <a href="accessibility.html">Accessibility</a></p>
+</div>
 </footer>
 <script src="js/catalog.js"></script>
-<script>
-{
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const C=window.CATALOG;
-const slug=n=>n.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const purl=it=>`${C.store}#!/${slug(it[0])}/p/${it[2]}`;
-const curl=c=>`${C.store}#!/${c.slug}/c/${c.c}`;
-const card=it=>`<article class="card"><div class="ph">${it[3]?`<img src="${C.img+esc(it[3])}" alt="" loading="lazy">`:`<span class="none">Hill Country<br>Feed &amp; Supply</span>`}</div><div class="bd"><h3>${esc(it[0])}</h3><span class="ok">In stock at last check</span><a class="buy" href="${purl(it)}">See price &amp; buy</a></div></article>`;
-const section=(c,items,all)=>`<section class="sec" id="s-${c.id}"><div class="sec-h"><h2>${esc(c.n)}</h2><a href="${curl(c)}">${all?`See all ${c.total}`:'See more'} in the online store &rarr;</a></div>${c.sub&&all?`<div class="subs">${c.sub.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}<div class="grid">${items.map(card).join('')}</div></section>`;
-let cur='all';
-$('#chips').innerHTML=`<button type="button" data-id="all">All departments</button>`+C.cats.map(c=>`<button type="button" data-id="${c.id}">${esc(c.n)}</button>`).join('');
-$('#tiles').innerHTML=C.cats.map(c=>`<a class="tile" href="#${c.id}"><img src="${C.img+c.im}" alt="" loading="lazy"><span>${esc(c.n)}<small>${c.total} items</small></span></a>`).join('');
-const draw=()=>{
- const q=$('#q').value.trim().toLowerCase();
- document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur));
- const showTiles=cur==='all'&&!q;
- $('#tiles').hidden=!showTiles;$('#note2').hidden=!showTiles;
- let out='';
- for(const c of C.cats){
-  if(cur!=='all'&&c.id!==cur)continue;
-  const items=c.items.filter(it=>!q||it[0].toLowerCase().includes(q)||c.n.toLowerCase().includes(q));
-  if(items.length)out+=section(c,cur==='all'&&!q?items.slice(0,10):items,true);
- }
- $('#results').innerHTML=out||`<p class="empty">Nothing here matches "${esc(q)}". We carry a lot more than fits on this page, so <a href="${C.store}">search the full store</a> or call us at (512) 259-1658.</p>`;
-};
-const route=()=>{const h=location.hash.slice(1);cur=C.cats.some(c=>c.id===h)?h:'all';draw();if(cur!=='all')window.scrollTo({top:$('#chips').offsetTop-60,behavior:'smooth'})};
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;if(id==='all'){history.replaceState(null,'',location.pathname);route()}else location.hash=id});
-$('#q').addEventListener('input',draw);
-addEventListener('hashchange',route);route();
-const mb=$('#menuBtn'),nl=$('#navLinks');
-mb.addEventListener('click',()=>{mb.setAttribute('aria-expanded',nl.classList.toggle('show'))});
-}
-</script>
+<script src="js/products.js"></script>
 </body>
 </html>
